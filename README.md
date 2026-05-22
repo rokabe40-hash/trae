@@ -28,9 +28,10 @@ pip install -r requirements.txt
 # Mock mode (no API key needed)
 python -m src.demo_cli --question "Explain how routing and verification work"
 
-# Real LLM mode (set env var first)
-# conda install -c conda-forge httpx
-set KSYNTH_API_KEY=sk-xxx
+# Real LLM mode
+# Set any one of: KSYNTH_API_KEY, OPENAI_API_KEY, or DEEPSEEK_API_KEY
+# If DEEPSEEK_API_KEY is set, base_url defaults to https://api.deepseek.com/v1
+set DEEPSEEK_API_KEY=sk-xxx
 python -m src.demo_cli --real --question "Describe the DAG decomposition flow"
 ```
 
@@ -40,9 +41,11 @@ python -m src.demo_cli --real --question "Describe the DAG decomposition flow"
 
 | 变量 | 说明 | 默认值 |
 |---|---|---|
-| `KSYNTH_API_KEY` | API Key（ `OPENAI_API_KEY`） | — |
-| `KSYNTH_BASE_URL` | API 地址（ `OPENAI_BASE_URL`） | `https://api.openai.com/v1` |
-| `KSYNTH_PROVIDER` | 提供商标识 | `openai` |
+| `KSYNTH_API_KEY` | API Key | 自动回退到 `OPENAI_API_KEY` → `DEEPSEEK_API_KEY` |
+| `KSYNTH_BASE_URL` | API 地址 | 自动回退到 `OPENAI_BASE_URL` → `DEEPSEEK_BASE_URL` |
+| `KSYNTH_PROVIDER` | 提供商标识 | `openai`（DEEPSEEK_API_KEY 存在时自动为 `deepseek`） |
+| `DEEPSEEK_API_KEY` | DeepSeek API Key | 会被自动检测并使用 |
+| `DEEPSEEK_BASE_URL` | DeepSeek API 地址 | `https://api.deepseek.com/v1` |
 | `KSYNTH_MODEL_ROUTER` | Router 模型 | `gpt-4o-mini` |
 | `KSYNTH_MODEL_DECOMPOSER` | Decomposer 模型 | `gpt-4o` |
 | `KSYNTH_MODEL_SYNTHESIS` | Synthesis 模型 | `gpt-4o` |
