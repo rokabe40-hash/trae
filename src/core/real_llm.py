@@ -21,8 +21,8 @@ class RealLLM:
     async def invoke(
         self, system_prompt: str, user_prompt: str, response_format: str = "json"
     ) -> Any:
-        api_key = self.config.api_key or os.environ.get("OPENAI_API_KEY", "")
-        base_url = self.config.base_url or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
+        api_key = self.config.api_key or os.environ.get("OPENAI_API_KEY") or os.environ.get("DEEPSEEK_API_KEY", "")
+        base_url = self.config.base_url or os.environ.get("OPENAI_BASE_URL") or os.environ.get("DEEPSEEK_BASE_URL", "https://api.openai.com/v1")
 
         headers = {
             "Authorization": f"Bearer {api_key}",
